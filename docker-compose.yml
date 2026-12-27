@@ -63,7 +63,7 @@ x-kafka-common: &kafka-common
     test:
       - "CMD-SHELL"
       - |
-        /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server $(hostname):9092
+        /opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server $(hostname):9092
     interval: 10s
     timeout: 5s
     retries: 3
