@@ -47,7 +47,7 @@ x-jaeger-common: &jaeger-common
     retries: 3
 
 x-kafka-common: &kafka-common
-  image: docker.io/apache/kafka:4.3.1
+  image: docker.io/apache/kafka:4.4.0
   restart: unless-stopped
   entrypoint: >
     bash -c '
@@ -63,7 +63,7 @@ x-kafka-common: &kafka-common
     test:
       - "CMD-SHELL"
       - |
-        /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server $(hostname):9092
+        /opt/kafka/bin/kafka-cluster.sh api-versions --bootstrap-server $(hostname):9092
     interval: 10s
     timeout: 5s
     retries: 3
@@ -146,7 +146,7 @@ services:
     <<: *jaeger-common
 
   kafka-post-init:
-    image: docker.io/apache/kafka:4.3.1
+    image: docker.io/apache/kafka:4.4.0
     depends_on:
       kafka-1:
         condition: service_healthy
